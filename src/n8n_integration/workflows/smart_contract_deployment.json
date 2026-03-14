@@ -1,0 +1,175 @@
+{
+  "name": "Smart Contract Deployment",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "smart-contract-trigger",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "267b6723-a985-4263-9500-ff65b026b9ab",
+      "name": "Webhook",
+      "webhookId": "8b51863a-5367-4ba1-81f7-5f3b0ba78ce7"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "952dd5cc-a63d-4cbb-b42a-f43cdbcba7df",
+              "leftValue": "={{ $json.hybrid_risk_score }}",
+              "rightValue": 60,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "aa6f405d-a275-4fbd-85fe-73a371864674",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8001/api/v3/deploy-contract",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "wallet_address",
+              "value": "={{ $json.wallet_address }}"
+            },
+            {
+              "name": "loan_amount",
+              "value": "={{ $json.max_loan_amount }}"
+            },
+            {
+              "name": "interest_rate",
+              "value": "={{ $json.interest_rate }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        416,
+        -96
+      ],
+      "id": "fd06de29-4ed4-44dc-8d8b-c3b5f026fc21",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "16923d92-4f5a-4175-bd87-7685dc95694c",
+              "name": "status",
+              "value": "DEPLOYED",
+              "type": "string"
+            },
+            {
+              "id": "daaecf15-662f-4140-9046-db809740b28e",
+              "name": "tx_hash",
+              "value": "={{ $json.transaction_hash }}",
+              "type": "string"
+            },
+            {
+              "id": "a98d975d-cad6-4aa6-a277-0507231d57cc",
+              "name": "contract_address",
+              "value": "={{ $json.smart_contract_address }}",
+              "type": "string"
+            },
+            {
+              "id": "78175bf6-0615-4fcc-bf9f-2adf4a15d90a",
+              "name": "timestamp ",
+              "value": "={{ $now }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "ac5a9261-8748-4ec0-952a-d9755fba6323",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "3c4a3b08-fbcc-4c4a-b7f2-f9b5421730e3",
+  "meta": {
+    "instanceId": "75e2dd41e4c7b82420a29ce4c5f361c4ee069f76d24090470ee8e162e78b839d"
+  },
+  "id": "P0imVVzM2ykCQ1mD",
+  "tags": []
+}

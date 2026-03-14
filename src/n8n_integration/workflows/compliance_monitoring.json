@@ -1,0 +1,144 @@
+{
+  "name": "Compliance Monitoring",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b395af65-bbe2-44cd-bdb0-b8a67abbd63d",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "http://host.docker.internal:8001/api/v3/active-loans",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "8b27c03e-813c-4473-9608-cd5ed8db155c",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "f328411f-f703-4c6f-86d5-243df5aa0c2e",
+              "leftValue": "={{ $json.liquidation_distance_pct }}",
+              "rightValue": 20,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        416,
+        0
+      ],
+      "id": "d5cfd2dd-affb-473e-925f-5d7fd00b5b20",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "fromEmail": "sndpdas44@gmail.com",
+        "toEmail": "sndpdas0@gmail.com",
+        "subject": "🚨 Liquidation Risk Alert",
+        "html": "=<h2>⚠️ Liquidation Risk Detected</h2>\n<p><strong>Wallet:</strong> {{ $json.wallet_address }}</p>\n<p><strong>Liquidation Distance:</strong> {{ $json.liquidation_distance_pct }}%</p>\n<p><strong>Collateral Value:</strong> ${{ $json.collateral_value_usd }}</p>\n<p style=\"color:red;\">Immediate action required!</p>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "5ad9701f-a4db-458a-aa8f-24e8c7e0788a",
+      "name": "Send an Email",
+      "webhookId": "05c745fa-fcdd-4174-972c-59b813eb97cd",
+      "credentials": {
+        "smtp": {
+          "id": "r9HUURqkCKT7BiRt",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a5a1136f-1315-4113-999d-9f34ad994cef",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "75e2dd41e4c7b82420a29ce4c5f361c4ee069f76d24090470ee8e162e78b839d"
+  },
+  "id": "TVilv6Bu2gLMa1dh",
+  "tags": []
+}

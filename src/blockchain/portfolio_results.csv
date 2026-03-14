@@ -1,0 +1,4 @@
+customer,risk_score,risk_category,contract_approved,bank_policy_approved,max_loan_eth,interest_rate,tx_hash
+Prime Corporate,47.5,MEDIUM,True,True,1.5,5.0,a38beab23f46705b6b43a4e301cacd4df87b8cad8ff905115478453ea682aa6c
+Retail High Risk,33.0,MEDIUM,True,True,1.5,5.0,7a6a16fb3ad1e8df5bb98d3dd265cb6bfa3ea924aeaeb5bd99b9d814834ed3d9
+SME Medium Risk,44.5,MEDIUM,True,True,1.5,5.0,73a0fee744ddc5113dcf02760f5f212fb2afb154f1f58fa478b600cfb920a1ed
