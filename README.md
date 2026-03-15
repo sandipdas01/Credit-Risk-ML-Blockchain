@@ -177,16 +177,6 @@ Most credit-risk ML projects stop at the notebook. Most blockchain-credit projec
 
 ---
 
-## Further Work
-
-- Add ANN / LSTM deep learning models for comparison
-- Deploy on Ethereum testnet (Sepolia) instead of local Hardhat node
-- Build a FastAPI endpoint to expose `assess_client()` as a REST API
-- Add SHAP explainability for model predictions
-- Integrate with a frontend (React + MetaMask)
-
----
-
 ## Author
 
 **Sandip Das**  
