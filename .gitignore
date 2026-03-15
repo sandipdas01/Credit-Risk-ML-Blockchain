@@ -1,0 +1,18 @@
+﻿# Python virtual environment - NEVER commit this
+venv/
+__pycache__/
+*.pyc
+*.pyd
+
+# Large files
+*.pdf
+*.ipynb
+Data-set-bankloans-2.csv
+
+# Node modules (Hardhat)
+node_modules/
+hardhat/contracts/node_modules/
+
+# Build artifacts
+artifacts/
+cache/
